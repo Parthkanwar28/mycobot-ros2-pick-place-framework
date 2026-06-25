@@ -1,38 +1,106 @@
-# mycobot_ros2 #
-![OS](https://img.shields.io/ubuntu/v/ubuntu-wallpapers/noble)
-![ROS_2](https://img.shields.io/ros/v/jazzy/rclcpp)
+# myCobot ROS 2 Pick-and-Place Framework
 
-## Overview
-This repository contains ROS 2 packages for simulating and controlling the myCobot robotic arm using ROS 2 Control and MoveIt 2. It provides support for Gazebo simulation and visualization in RViz. Gazebo simulation also includes simulated 3D point cloud data from the depth camera (RGBD) sensor plugin for vision.
-
-![Gazebo Pick and Place Task Simulation](https://automaticaddison.com/wp-content/uploads/2024/12/pick-place-gazebo-800-fast.gif)
-
-![Pick and Place with Perception](https://automaticaddison.com/wp-content/uploads/2024/12/pick-place-demo-rviz-800-fast.gif)
+A complete ROS 2 Jazzy framework for autonomous pick-and-place operations using the Elephant Robotics myCobot manipulator. The project integrates simulation, motion planning, perception, and task execution into a unified pipeline.
 
 ## Features
-- Gazebo simulation of the myCobot robotic arm
-- RViz visualization for robot state and motion planning
-- MoveIt 2 integration for motion planning and control
-- Pick and place task implementation using the MoveIt Task Constructor (MTC)
-- 3D perception and object segmentation using point cloud data
-- Automatic planning scene generation from perceived objects
-- Support for various primitive shapes (cylinders, boxes) in object detection
-- Integration with tf2 for coordinate transformations
-- Custom service for retrieving planning scene information
-- Advanced object detection algorithms:
-  - RANSAC (Random Sample Consensus) for robust model fitting
-  - Hough transform for shape recognition
-- CPU-compatible implementation, no GPU required. 
-- Real-time perception and planning capabilities for responsive robot operation
 
-![Setup Planning Scene](https://automaticaddison.com/wp-content/uploads/2024/12/creating-planning-scene-800.gif)
+* Gazebo Harmonic simulation of the myCobot robotic arm
+* RViz visualization for robot state and motion planning
+* MoveIt 2 integration for motion planning and control
+* Pick-and-place implementation using MoveIt Task Constructor (MTC)
+* 3D perception and object segmentation using point cloud data
+* Automatic planning scene generation from perceived objects
+* Support for primitive object detection (cylinders and boxes)
+* tf2 integration for coordinate transformations
+* Custom services for planning scene information retrieval
+* RANSAC-based robust model fitting
+* Hough Transform-based shape recognition
+* CPU-only implementation (no GPU required)
+* Real-time perception and planning capabilities
 
-## Getting Started
-For a complete step-by-step walkthrough on how to build this repository from scratch, start with this tutorial:
-[Create and Visualize a Robotic Arm with URDF](https://automaticaddison.com/create-and-visualize-a-robotic-arm-with-urdf-ros-2-jazzy/)
+## System Architecture
 
-This guide will take you through the entire process of setting up and understanding the mycobot_ros2 project.
+Perception Pipeline:
+Camera → Point Cloud → Segmentation → Object Detection → Planning Scene → Motion Planning → Pick and Place Execution
 
-![3D Point Cloud RViz](https://automaticaddison.com/wp-content/uploads/2024/12/800_3d-point-cloud.jpg)
+## Repository Structure
+
+```text
+mycobot_ros2/
+├── mycobot_bringup/
+├── mycobot_description/
+├── mycobot_gazebo/
+├── mycobot_moveit_config/
+├── mycobot_mtc_pick_place_demo/
+├── mycobot_interfaces/
+├── docker/
+├── README.md
+└── LICENSE
+```
+
+## Requirements
+
+* Ubuntu 24.04 LTS
+* ROS 2 Jazzy Jalisco
+* Gazebo Harmonic
+* MoveIt 2
+* ros2_control
+* PCL (Point Cloud Library)
+* tf2
+
+## Installation
+
+```bash
+mkdir -p ~/ros2_ws/src
+cd ~/ros2_ws/src
+git clone https://github.com/ParthKanwar28/mycobot-ros2-pick-place-framework.git
+cd ~/ros2_ws
+source /opt/ros/jazzy/setup.bash
+colcon build --symlink-install
+source install/setup.bash
+```
+
+## Launch Gazebo Simulation
+
+```bash
+robot
+```
+
+or
+
+```bash
+ros2 launch mycobot_gazebo mycobot.gazebo.launch.py
+```
+
+## Launch Pick-and-Place Demo
+
+```bash
+ros2 launch mycobot_mtc_pick_place_demo demo.launch.py
+```
+
+## Project Highlights
+
+* End-to-end autonomous manipulation pipeline
+* Real-time perception and motion planning
+* CPU-efficient object detection and segmentation
+* Modular ROS 2 package structure
+* Easily extensible for additional object types and manipulation tasks
+
+## Future Work
+
+* Deep-learning-based object detection
+* Grasp pose estimation for arbitrary objects
+* Multi-object task planning
+* Real robot deployment and benchmarking
+
+## Authors
+
+Parth Kanwar
+Mechatronics Engineering, Thapar Institute of Engineering and Technology
+
+## License
+
+This project is released under the MIT License.
+
 
 ![mycobot280_rviz](./mycobot_description/urdf/mycobot280_rviz.png)
